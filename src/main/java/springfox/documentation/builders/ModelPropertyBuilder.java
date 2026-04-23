@@ -1,0 +1,126 @@
+/*
+ *
+ *  Copyright 2015 the original author or authors.
+ *
+ *  Licensed under the Apache License, Version 2.0 (the "License");
+ *  you may not use this file except in compliance with the License.
+ *  You may obtain a copy of the License at
+ *
+ *         http://www.apache.org/licenses/LICENSE-2.0
+ *
+ *  Unless required by applicable law or agreed to in writing, software
+ *  distributed under the License is distributed on an "AS IS" BASIS,
+ *  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  See the License for the specific language governing permissions and
+ *  limitations under the License.
+ *
+ *
+ */
+
+package springfox.documentation.builders;
+
+import com.fasterxml.classmate.ResolvedType;
+import springfox.documentation.schema.ModelProperty;
+import springfox.documentation.service.AllowableValues;
+import springfox.documentation.service.VendorExtension;
+
+import java.util.List;
+
+import static com.google.common.collect.Lists.newArrayList;
+import static springfox.documentation.builders.BuilderDefaults.*;
+
+public class ModelPropertyBuilder {
+    private ResolvedType type;
+    private String qualifiedType;
+    private int position;
+    private Boolean required;
+    private Boolean readOnly;
+    private String description;
+    private AllowableValues allowableValues;
+    private String name;
+    private boolean isHidden;
+    private String example;
+    private String pattern;
+    private List<VendorExtension> vendorExtensions = newArrayList();
+
+    public ModelPropertyBuilder name(String name) {
+        this.name = defaultIfAbsent(name, this.name);
+        return this;
+    }
+
+    public ModelPropertyBuilder type(ResolvedType type) {
+        this.type = replaceIfMoreSpecific(type, this.type);
+        return this;
+    }
+
+    public ModelPropertyBuilder qualifiedType(String qualifiedType) {
+        this.qualifiedType = defaultIfAbsent(qualifiedType, this.qualifiedType);
+        return this;
+    }
+
+    public ModelPropertyBuilder position(int position) {
+        this.position = position;
+        return this;
+    }
+
+    public ModelPropertyBuilder required(Boolean required) {
+        this.required = required;
+        return this;
+    }
+
+    public ModelPropertyBuilder readOnly(Boolean readOnly) {
+        this.readOnly = readOnly;
+        return this;
+    }
+
+    public ModelPropertyBuilder description(String description) {
+        this.description = defaultIfAbsent(description, this.description);
+        return this;
+    }
+
+    @Deprecated
+    public ModelPropertyBuilder example(String example) {
+        if ("java.util.Date" .equals(qualifiedType)) {
+            this.example = "2022-02-22 23:59:12";
+        }else {
+            this.example = defaultIfAbsent(example, this.example);
+        }
+        return this;
+    }
+
+    public ModelPropertyBuilder allowableValues(AllowableValues allowableValues) {
+        this.allowableValues = emptyToNull(allowableValues, this.allowableValues);
+        return this;
+    }
+
+    public ModelPropertyBuilder isHidden(Boolean isHidden) {
+        this.isHidden = isHidden;
+        return this;
+    }
+
+    public ModelPropertyBuilder pattern(String pattern) {
+        this.pattern = defaultIfAbsent(pattern, this.pattern);
+        return this;
+    }
+
+    public ModelPropertyBuilder extensions(List<VendorExtension> extensions) {
+        this.vendorExtensions.addAll(nullToEmptyList(extensions));
+        return this;
+    }
+
+    public ModelProperty build() {
+        return new ModelProperty(
+                name,
+                type,
+                qualifiedType,
+                position,
+                required,
+                isHidden,
+                readOnly,
+                description,
+                allowableValues,
+                example,
+                pattern,
+                vendorExtensions);
+    }
+}

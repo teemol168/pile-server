@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dato/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.anbei.pile.mapper.PileGunRealtimeMapper">
+
+    <!-- 7.2 实时数据全量 upsert —— 国标 18 个字段一个不少！ -->
+    <insert id="upsertRealtime" parameterType="com.anbei.pile.model.realtime.PileGunRealtime">
+        INSERT INTO t_pile_gun (
+        pile_code, gun_no, status, gun_returned, gun_connected,
+        voltage, current, gun_temp, gun_code, soc, battery_max_temp,
+        charged_minutes, remain_minutes, energy, loss_energy, charged_amount,
+        fault_bits, fault_desc, transaction_id, update_time
+        ) VALUES (
+        #{pileCode}, #{gunNo}, #{status}, #{gunReturned}, #{gunConnected},
+        #{voltage}, #{current}, #{gunTemp}, #{gunCode}, #{soc}, #{batteryMaxTemp},
+        #{chargedMinutes}, #{remainMinutes}, #{energy}, #{lossEnergy}, #{chargedAmount},
+        #{faultBits}, #{faultDesc}, #{transactionId}, NOW()
+        )
+        ON DUPLICATE KEY UPDATE
+        status           = VALUES(status),
+        gun_returned     = VALUES(gun_returned),
+        gun_connected    = VALUES(gun_connected),
+        voltage          = VALUES(voltage),
+        current          = VALUES(current),
+        gun_temp         = VALUES(gun_temp),
+        gun_code         = VALUES(gun_code),
+        soc              = VALUES(soc),
+        battery_max_temp = VALUES(battery_max_temp),
+        charged_minutes  = VALUES(charged_minutes),
+        remain_minutes   = VALUES(remain_minutes),
+        energy           = VALUES(energy),
+        loss_energy      = VALUES(loss_energy),
+        charged_amount   = VALUES(charged_amount),
+        fault_bits       = VALUES(fault_bits),
+        fault_desc       = VALUES(fault_desc),
+        transaction_id   = VALUES(transaction_id),
+        update_time      = NOW()
+    </insert>
+
+</mapper>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.anbei.pile.mapper.FeeStrategyMapper">
+
+    <!-- 自定义结果映射 -->
+    <resultMap id="FeeStrategyResultMap" type="com.anbei.pile.model.db.FeeStrategy">
+        <id column="id" property="id"/>
+        <result column="strategy_code" property="strategyCode"/>
+        <result column="name" property="name"/>
+        <result column="region" property="region"/>
+        <result column="description" property="description"/>
+        <!-- 指定 TypeHandler 处理 JSON 字段 -->
+        <result
+                column="fee_detail_json"
+                property="feeDetailJson"
+                typeHandler="com.anbei.pile.model.handler.FeeDetailListTypeHandler"/>
+        <result column="effective_date" property="effectiveDate"/>
+        <result column="expire_date" property="expireDate"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <!-- 查询方法：使用 CDATA 包裹 SQL，避免 <=、>= 被解析为 XML 标签 -->
+    <select id="selectStrategyByPileId" parameterType="string" resultMap="FeeStrategyResultMap">
+        <![CDATA[
+        SELECT fs.*
+        FROM t_fee_strategy fs
+                 INNER JOIN t_pile_fee_strategy pfs ON fs.id = pfs.fee_strategy_id
+        WHERE pfs.pile_code = #{pileCode}
+          AND (pfs.effective_date IS NULL OR pfs.effective_date <= CURDATE())
+          AND (pfs.expire_date IS NULL OR pfs.expire_date >= CURDATE())
+          AND fs.status = 1 LIMIT 1
+        ]]>
+    </select>
+
+</mapper>

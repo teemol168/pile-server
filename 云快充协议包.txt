@@ -1,0 +1,347 @@
+1.充电桩登陆
+	上报：68 22 000000015503141278230500020A56342E312E353000010101010101010101010104 675A
+	应答：68 0C 00 00 00 02 55 03 14 12 78 23 05 00 DA 4C
+
+2.心跳：03
+	上报：68 0D 00 01 00 03 55031412782305 01 00 0D 60
+	应答：68 0D 36 00 00 04 55 03 14 12 78 23 05 01 00 65 B2
+	
+3.计费模型：
+	验证上报：68 0D 00 01 00 05 32 05 02 00 00 00 01 00 00 66 11  (初始 0x00)
+	应答：68 0D 36 00 00 04 55 03 14 12 78 23 05 01 00 65 B2
+	
+	上报：68 0D 00 01 00 05 32 05 02 00 00 00 01 00 02 A7 90
+	
+	模型请求:68 0B 00 01 00 09 55031412782305 2C FE
+	
+充电
+	桩相应 启动充电： 68 1E 01 00 00 33 55 03 14 12 78 23 05 01 25 11 04 14 22 20 00 01 55 03 14 12 78 23 05 01 01 00 36 8E 启动成功
+				      			68 1E 01 00 00 33 55 03 14 12 78 23 05 01 25 11 04 14 22 20 00 01 55 03 14 12 78 23 05 01 00 03 A7 CF
+				      			
+	桩相应 停止充电： 68 0E 01 00 00 35 55 03 14 12 78 23 05 01 01 00 70 EF 停止成功
+										68 0E 01 00 00 35 55 03 14 12 78 23 05 01 00 02 21 6F
+				      			
+	上传实时数据 
+			68 40 1A03 0013 00000000000000000000000000000000 55031412782305 02 00 01 01 0200 0000 00 0000000000000000 00 00 00 00 00 00  00 00 00 00 00 00 00 00  00 00 00 00 0000 8A7B
+		  充电结束 68 2B 0016 00 19 3201020000000011151116155535026 32010200000001 01 00 0000 0000 00 00 0000 0000 00000000 A58E
+											
+
+运维指令
+	重启回应：68 0C 0011 00 91 32010200000001 01 17C6			
+
+计费模型设置命令
+	68 5E 0025 00 58 55031412782305 0100 40 0D 03 00 9C 40 00 00 E0 93 04 00 9C 40 00 00 80 1A 06 00 9C 40 00 00 20 A1 07 00 9C 40 00 00 00 00 00 0000000000000000000000000000000000000000000000000000000000000000000000000000000
+00000000000005E60
+	
+  68 5E 01 00 0058 55031412782305 0002 40 0D 03 00 40 9C 00 00 40 0D 03 00 40 9C 00 00 80 1A 06 00 40 9C 00 00 20 A1 07 00 40 9C 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 01 01 01 01 01 01 01 01 01 01 01 02 02 02 02 02 02 02 02 02 02 02 02 03 03 03 03 03 03 03 03 03 03 03 03 58 A0
+	68 5E 01 00 0058 55031412782305 0002 40 0D 03 00 40 9C 00 00 40 0D 03 00 40 9C 00 00 80 1A 06 00 40 9C 00 00 20 A1 07 00 40 9C 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 01 01 01 01 01 01 01 01 01 01 01 01 02 02 02 02 02 02 02 02 02 02 02 02 03 03 03 03 03 03 03 03 03 03 03 03 58 A0 
+	
+2025-10-24 10:26:13.723  INFO 3920 --- [ntLoopGroup-3-1] com.anbei.pile.handler.MasterHandler  : 新连接建立: /127.0.0.1:53505
+2025-10-24 10:27:33.972  INFO 3920 --- [ntLoopGroup-3-2] com.anbei.pile.handler.MasterHandler  : 新连接建立: /127.0.0.1:53581
+2025-10-24 10:27:50.965  INFO 3920 --- [ntLoopGroup-3-2] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 40 8D 03 00 13 37 20 24 07 10 17 55 47 46 40 01 00 01 00 00 01 80 00 00 00 00 00 01 01 03 02 01 2B 23 00 00 32 00 00 00 00 00 00 00 00 46 5D 09 00 32 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 B4 11
+2025-10-24 10:27:50.966  INFO 3920 --- [ntLoopGroup-3-2] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:53581: FrameType=0x13, Sequence=909
+2025-10-24 10:27:50.966  WARN 3920 --- [ntLoopGroup-3-2] com.anbei.pile.handler.MasterHandler  : No handler for FrameType: 0x13
+2025-10-24 10:28:02.599  INFO 3920 --- [ntLoopGroup-3-2] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 0D 00 01 00 03 32 01 02 00 00 00 01 01 00 1A F1
+2025-10-24 10:28:02.599  INFO 3920 --- [ntLoopGroup-3-2] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:53581: FrameType=0x03, Sequence=256
+2025-10-24 10:28:02.600  WARN 3920 --- [ntLoopGroup-3-2] com.anbei.pile.service.PileService       : 更新心跳失败: pileId=32010200000001 未找到
+2025-10-24 10:28:04.360  INFO 3920 --- [ntLoopGroup-3-2] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 0D 00 01 00 03 32 01 02 00 00 00 01 01 00 1A F1
+2025-10-24 10:28:04.361  INFO 3920 --- [ntLoopGroup-3-2] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:53581: FrameType=0x03, Sequence=256
+2025-10-24 10:28:04.361  WARN 3920 --- [ntLoopGroup-3-2] com.anbei.pile.service.PileService       : 更新心跳失败: pileId=32010200000001 未找到
+2025-10-24 10:31:50.682  INFO 3920 --- [ntLoopGroup-3-1] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 0D 00 01 00 03 32 01 02 00 00 00 01 01 00 1A F1 68 0D 00 01 00 03 32 01 02 00 00 00 01 01 00 1A F1
+2025-10-24 10:31:50.682  WARN 3920 --- [ntLoopGroup-3-1] com.anbei.pile.codec.FrameCodec          : 长度不匹配: 声明长度=17, 实际长度=34
+2025-10-24 10:31:50.682  WARN 3920 --- [ntLoopGroup-3-1] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:53505
+2025-10-24 10:31:55.888  INFO 3920 --- [ntLoopGroup-3-3] com.anbei.pile.handler.MasterHandler  : 新连接建立: /127.0.0.1:54032
+2025-10-24 10:32:08.435  INFO 3920 --- [ntLoopGroup-3-3] com.anbei.pile.codec.FrameCodec          : 原始数据: 61
+2025-10-24 10:32:08.436  WARN 3920 --- [ntLoopGroup-3-3] com.anbei.pile.codec.FrameCodec          : 非法帧头或长度不足: 61
+2025-10-24 10:32:08.436  WARN 3920 --- [ntLoopGroup-3-3] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:54032
+2025-10-24 10:32:08.726  INFO 3920 --- [ntLoopGroup-3-3] com.anbei.pile.codec.FrameCodec          : 原始数据: 61
+2025-10-24 10:32:08.727  WARN 3920 --- [ntLoopGroup-3-3] com.anbei.pile.codec.FrameCodec          : 非法帧头或长度不足: 61
+2025-10-24 10:32:08.727  WARN 3920 --- [ntLoopGroup-3-3] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:54032
+2025-10-24 10:32:08.958  INFO 3920 --- [ntLoopGroup-3-3] com.anbei.pile.codec.FrameCodec          : 原始数据: 61
+2025-10-24 10:32:08.958  WARN 3920 --- [ntLoopGroup-3-3] com.anbei.pile.codec.FrameCodec          : 非法帧头或长度不足: 61
+2025-10-24 10:32:08.958  WARN 3920 --- [ntLoopGroup-3-3] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:54032
+2025-10-24 10:32:09.633  INFO 3920 --- [ntLoopGroup-3-3] com.anbei.pile.codec.FrameCodec          : 原始数据: 0D 0A
+2025-10-24 10:32:09.633  WARN 3920 --- [ntLoopGroup-3-3] com.anbei.pile.codec.FrameCodec          : 非法帧头或长度不足: 0D 0A
+2025-10-24 10:32:09.633  WARN 3920 --- [ntLoopGroup-3-3] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:54032
+2025-10-24 10:33:14.387  INFO 3920 --- [ntLoopGroup-3-1] com.anbei.pile.handler.MasterHandler  : 连接断开: /127.0.0.1:53505
+2025-10-24 10:33:16.838  INFO 3920 --- [ntLoopGroup-3-4] com.anbei.pile.handler.MasterHandler  : 新连接建立: /127.0.0.1:54081
+2025-10-24 10:33:20.115  INFO 3920 --- [ntLoopGroup-3-4] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 0D 00 01 00 03 32 01 02 00 00 00 01 01 00 1A F1
+2025-10-24 10:33:20.115  INFO 3920 --- [ntLoopGroup-3-4] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:54081: FrameType=0x03, Sequence=256
+2025-10-24 10:33:20.115  WARN 3920 --- [ntLoopGroup-3-4] com.anbei.pile.service.PileService       : 更新心跳失败: pileId=32010200000001 未找到
+2025-10-24 10:33:24.153  INFO 3920 --- [ntLoopGroup-3-4] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 0D 00 01 00 03 32 01 02 00 00 00 01 01 00 1A F1
+2025-10-24 10:33:24.153  INFO 3920 --- [ntLoopGroup-3-4] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:54081: FrameType=0x03, Sequence=256
+2025-10-24 10:33:24.153  WARN 3920 --- [ntLoopGroup-3-4] com.anbei.pile.service.PileService       : 更新心跳失败: pileId=32010200000001 未找到
+2025-10-24 12:29:18.755  INFO 3920 --- [ntLoopGroup-3-3] com.anbei.pile.handler.MasterHandler  : 连接断开: /127.0.0.1:54032
+2025-10-24 12:29:18.755  INFO 3920 --- [ntLoopGroup-3-4] com.anbei.pile.handler.MasterHandler  : 连接断开: /127.0.0.1:54081
+2025-10-24 14:16:07.604  INFO 3920 --- [ntLoopGroup-3-5] com.anbei.pile.handler.MasterHandler  : 新连接建立: /127.0.0.1:64274
+2025-10-24 14:16:09.782  INFO 3920 --- [ntLoopGroup-3-5] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 0D 00 01 00 03 32 01 02 00 00 00 01 01 00 1A F1
+2025-10-24 14:16:09.782  INFO 3920 --- [ntLoopGroup-3-5] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:64274: FrameType=0x03, Sequence=256
+2025-10-24 14:16:09.783  WARN 3920 --- [ntLoopGroup-3-5] com.anbei.pile.service.PileService       : 更新心跳失败: pileId=32010200000001 未找到
+
+
+
+
+2025-10-24 14:16:22.044  INFO 3920 --- [ntLoopGroup-3-5] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 0D 00 01 00 03 32 01 02 00 00 00 01 01 00 1A F1
+2025-10-24 14:16:22.045  INFO 3920 --- [ntLoopGroup-3-5] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:64274: FrameType=0x03, Sequence=256
+2025-10-24 14:16:22.045  WARN 3920 --- [ntLoopGroup-3-5] com.anbei.pile.service.PileService       : 更新心跳失败: pileId=32010200000001 未找到
+2025-10-24 14:34:06.253  INFO 3920 --- [ntLoopGroup-3-5] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 0D 00 01 00 03 32 01 02 00 00 00 01 01 00 1A F1
+2025-10-24 14:34:06.253  INFO 3920 --- [ntLoopGroup-3-5] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:64274: FrameType=0x03, Sequence=256
+2025-10-24 14:34:06.254  WARN 3920 --- [ntLoopGroup-3-5] com.anbei.pile.service.PileService       : 更新心跳失败: pileId=32010200000001 未找到
+2025-10-24 14:35:35.522  INFO 3920 --- [ntLoopGroup-3-6] com.anbei.pile.handler.MasterHandler  : 新连接建立: /127.0.0.1:64914
+2025-10-24 14:35:36.568  INFO 3920 --- [ntLoopGroup-3-6] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 00 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 C8
+2025-10-24 14:35:36.570  WARN 3920 --- [ntLoopGroup-3-6] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA7C8, 接收=0xC8A7, 数据=68 22 00 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 C8
+2025-10-24 14:35:36.570  WARN 3920 --- [ntLoopGroup-3-6] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:64914
+2025-10-24 14:35:46.607  INFO 3920 --- [ntLoopGroup-3-6] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 01 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A6 25
+2025-10-24 14:35:46.607  WARN 3920 --- [ntLoopGroup-3-6] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA625, 接收=0x25A6, 数据=68 22 01 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A6 25
+2025-10-24 14:35:46.608  WARN 3920 --- [ntLoopGroup-3-6] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:64914
+2025-10-24 14:35:56.789  INFO 3920 --- [ntLoopGroup-3-6] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 02 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 52 A6
+2025-10-24 14:35:56.800  INFO 3920 --- [ntLoopGroup-3-6] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:64914: FrameType=0x01, Sequence=2
+2025-10-24 14:35:56.805  INFO 3920 --- [ntLoopGroup-3-6] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:35:56.806  INFO 3920 --- [ntLoopGroup-3-6] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:36:06.894  INFO 3920 --- [ntLoopGroup-3-6] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 03 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 BF A7
+2025-10-24 14:36:06.894  INFO 3920 --- [ntLoopGroup-3-6] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:64914: FrameType=0x01, Sequence=3
+2025-10-24 14:36:06.894  INFO 3920 --- [ntLoopGroup-3-6] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:36:06.895  INFO 3920 --- [ntLoopGroup-3-6] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:36:17.004  INFO 3920 --- [ntLoopGroup-3-6] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 04 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A6 BC
+2025-10-24 14:36:17.004  WARN 3920 --- [ntLoopGroup-3-6] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA6BC, 接收=0xBCA6, 数据=68 22 04 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A6 BC
+2025-10-24 14:36:17.005  WARN 3920 --- [ntLoopGroup-3-6] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:64914
+2025-10-24 14:36:27.119  INFO 3920 --- [ntLoopGroup-3-6] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 05 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 51
+2025-10-24 14:36:27.120  WARN 3920 --- [ntLoopGroup-3-6] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA751, 接收=0x51A7, 数据=68 22 05 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 51
+2025-10-24 14:36:27.120  WARN 3920 --- [ntLoopGroup-3-6] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:64914
+2025-10-24 14:36:37.252  INFO 3920 --- [ntLoopGroup-3-6] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 06 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 26 A7
+2025-10-24 14:36:37.252  INFO 3920 --- [ntLoopGroup-3-6] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:64914: FrameType=0x01, Sequence=6
+2025-10-24 14:36:37.252  INFO 3920 --- [ntLoopGroup-3-6] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:36:37.253  INFO 3920 --- [ntLoopGroup-3-6] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:36:47.370  INFO 3920 --- [ntLoopGroup-3-6] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 07 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 CB A6
+2025-10-24 14:36:47.370  INFO 3920 --- [ntLoopGroup-3-6] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:64914: FrameType=0x01, Sequence=7
+2025-10-24 14:36:47.370  INFO 3920 --- [ntLoopGroup-3-6] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:36:47.370  INFO 3920 --- [ntLoopGroup-3-6] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:36:57.499  INFO 3920 --- [ntLoopGroup-3-6] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 08 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A5 20
+2025-10-24 14:36:57.499  WARN 3920 --- [ntLoopGroup-3-6] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA520, 接收=0x20A5, 数据=68 22 08 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A5 20
+2025-10-24 14:36:57.499  WARN 3920 --- [ntLoopGroup-3-6] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:64914
+2025-10-24 14:37:07.599  INFO 3920 --- [ntLoopGroup-3-6] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 09 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A4 CD
+2025-10-24 14:37:07.607  WARN 3920 --- [ntLoopGroup-3-6] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA4CD, 接收=0xCDA4, 数据=68 22 09 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A4 CD
+2025-10-24 14:37:07.607  WARN 3920 --- [ntLoopGroup-3-6] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:64914
+2025-10-24 14:37:17.759  INFO 3920 --- [ntLoopGroup-3-6] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 0A 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 BA A4
+2025-10-24 14:37:17.760  INFO 3920 --- [ntLoopGroup-3-6] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:64914: FrameType=0x01, Sequence=10
+2025-10-24 14:37:17.760  INFO 3920 --- [ntLoopGroup-3-6] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:37:17.760  INFO 3920 --- [ntLoopGroup-3-6] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:37:27.838  INFO 3920 --- [ntLoopGroup-3-6] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 0B 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 57 A5
+2025-10-24 14:37:27.838  INFO 3920 --- [ntLoopGroup-3-6] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:64914: FrameType=0x01, Sequence=11
+2025-10-24 14:37:27.838  INFO 3920 --- [ntLoopGroup-3-6] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:37:27.838  INFO 3920 --- [ntLoopGroup-3-6] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:37:39.910  INFO 3920 --- [ntLoopGroup-3-7] com.anbei.pile.handler.MasterHandler  : 新连接建立: /127.0.0.1:64982
+2025-10-24 14:37:41.041  INFO 3920 --- [ntLoopGroup-3-7] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 00 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 C8
+2025-10-24 14:37:41.048  WARN 3920 --- [ntLoopGroup-3-7] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA7C8, 接收=0xC8A7, 数据=68 22 00 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 C8
+2025-10-24 14:37:41.048  WARN 3920 --- [ntLoopGroup-3-7] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:64982
+2025-10-24 14:37:42.885  INFO 3920 --- [ntLoopGroup-3-6] com.anbei.pile.handler.MasterHandler  : 连接断开: /127.0.0.1:64914
+2025-10-24 14:37:51.118  INFO 3920 --- [ntLoopGroup-3-7] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 01 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A6 25
+2025-10-24 14:37:51.118  WARN 3920 --- [ntLoopGroup-3-7] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA625, 接收=0x25A6, 数据=68 22 01 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A6 25
+2025-10-24 14:37:51.118  WARN 3920 --- [ntLoopGroup-3-7] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:64982
+2025-10-24 14:38:01.236  INFO 3920 --- [ntLoopGroup-3-7] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 02 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 52 A6
+2025-10-24 14:38:01.237  INFO 3920 --- [ntLoopGroup-3-7] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:64982: FrameType=0x01, Sequence=2
+2025-10-24 14:38:01.245  INFO 3920 --- [ntLoopGroup-3-7] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:38:01.245  INFO 3920 --- [ntLoopGroup-3-7] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:38:11.350  INFO 3920 --- [ntLoopGroup-3-7] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 03 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 BF A7
+2025-10-24 14:38:11.351  INFO 3920 --- [ntLoopGroup-3-7] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:64982: FrameType=0x01, Sequence=3
+2025-10-24 14:38:11.351  INFO 3920 --- [ntLoopGroup-3-7] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:38:11.351  INFO 3920 --- [ntLoopGroup-3-7] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:38:21.482  INFO 3920 --- [ntLoopGroup-3-7] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 04 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A6 BC
+2025-10-24 14:38:21.482  WARN 3920 --- [ntLoopGroup-3-7] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA6BC, 接收=0xBCA6, 数据=68 22 04 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A6 BC
+2025-10-24 14:38:21.482  WARN 3920 --- [ntLoopGroup-3-7] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:64982
+2025-10-24 14:38:31.595  INFO 3920 --- [ntLoopGroup-3-7] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 05 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 51
+2025-10-24 14:38:31.595  WARN 3920 --- [ntLoopGroup-3-7] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA751, 接收=0x51A7, 数据=68 22 05 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 51
+2025-10-24 14:38:31.595  WARN 3920 --- [ntLoopGroup-3-7] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:64982
+2025-10-24 14:38:41.714  INFO 3920 --- [ntLoopGroup-3-7] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 06 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 26 A7
+2025-10-24 14:38:41.714  INFO 3920 --- [ntLoopGroup-3-7] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:64982: FrameType=0x01, Sequence=6
+2025-10-24 14:38:41.714  INFO 3920 --- [ntLoopGroup-3-7] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:38:41.714  INFO 3920 --- [ntLoopGroup-3-7] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:38:51.846  INFO 3920 --- [ntLoopGroup-3-7] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 07 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 CB A6
+2025-10-24 14:38:51.847  INFO 3920 --- [ntLoopGroup-3-7] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:64982: FrameType=0x01, Sequence=7
+2025-10-24 14:38:51.847  INFO 3920 --- [ntLoopGroup-3-7] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:38:51.847  INFO 3920 --- [ntLoopGroup-3-7] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:39:01.939  INFO 3920 --- [ntLoopGroup-3-7] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 08 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A5 20
+2025-10-24 14:39:01.948  WARN 3920 --- [ntLoopGroup-3-7] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA520, 接收=0x20A5, 数据=68 22 08 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A5 20
+2025-10-24 14:39:01.948  WARN 3920 --- [ntLoopGroup-3-7] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:64982
+2025-10-24 14:39:12.055  INFO 3920 --- [ntLoopGroup-3-7] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 09 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A4 CD
+2025-10-24 14:39:12.056  WARN 3920 --- [ntLoopGroup-3-7] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA4CD, 接收=0xCDA4, 数据=68 22 09 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A4 CD
+2025-10-24 14:39:12.056  WARN 3920 --- [ntLoopGroup-3-7] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:64982
+2025-10-24 14:39:22.183  INFO 3920 --- [ntLoopGroup-3-7] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 0A 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 BA A4
+2025-10-24 14:39:22.183  INFO 3920 --- [ntLoopGroup-3-7] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:64982: FrameType=0x01, Sequence=10
+2025-10-24 14:39:22.184  INFO 3920 --- [ntLoopGroup-3-7] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:39:22.184  INFO 3920 --- [ntLoopGroup-3-7] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:39:32.294  INFO 3920 --- [ntLoopGroup-3-7] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 0B 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 57 A5
+2025-10-24 14:39:32.294  INFO 3920 --- [ntLoopGroup-3-7] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:64982: FrameType=0x01, Sequence=11
+2025-10-24 14:39:32.294  INFO 3920 --- [ntLoopGroup-3-7] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:39:32.294  INFO 3920 --- [ntLoopGroup-3-7] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:39:44.378  INFO 3920 --- [ntLoopGroup-3-8] com.anbei.pile.handler.MasterHandler  : 新连接建立: /127.0.0.1:65061
+2025-10-24 14:39:45.510  INFO 3920 --- [ntLoopGroup-3-8] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 00 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 C8
+2025-10-24 14:39:45.510  WARN 3920 --- [ntLoopGroup-3-8] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA7C8, 接收=0xC8A7, 数据=68 22 00 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 C8
+2025-10-24 14:39:45.510  WARN 3920 --- [ntLoopGroup-3-8] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:65061
+2025-10-24 14:39:47.370  INFO 3920 --- [ntLoopGroup-3-7] com.anbei.pile.handler.MasterHandler  : 连接断开: /127.0.0.1:64982
+2025-10-24 14:39:55.563  INFO 3920 --- [ntLoopGroup-3-8] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 01 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A6 25
+2025-10-24 14:39:55.563  WARN 3920 --- [ntLoopGroup-3-8] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA625, 接收=0x25A6, 数据=68 22 01 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A6 25
+2025-10-24 14:39:55.563  WARN 3920 --- [ntLoopGroup-3-8] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:65061
+2025-10-24 14:40:05.677  INFO 3920 --- [ntLoopGroup-3-8] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 02 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 52 A6
+2025-10-24 14:40:05.677  INFO 3920 --- [ntLoopGroup-3-8] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:65061: FrameType=0x01, Sequence=2
+2025-10-24 14:40:05.677  INFO 3920 --- [ntLoopGroup-3-8] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:40:05.677  INFO 3920 --- [ntLoopGroup-3-8] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:40:15.813  INFO 3920 --- [ntLoopGroup-3-8] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 03 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 BF A7
+2025-10-24 14:40:15.813  INFO 3920 --- [ntLoopGroup-3-8] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:65061: FrameType=0x01, Sequence=3
+2025-10-24 14:40:15.813  INFO 3920 --- [ntLoopGroup-3-8] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:40:15.813  INFO 3920 --- [ntLoopGroup-3-8] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:40:25.922  INFO 3920 --- [ntLoopGroup-3-8] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 04 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A6 BC
+2025-10-24 14:40:25.922  WARN 3920 --- [ntLoopGroup-3-8] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA6BC, 接收=0xBCA6, 数据=68 22 04 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A6 BC
+2025-10-24 14:40:25.922  WARN 3920 --- [ntLoopGroup-3-8] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:65061
+2025-10-24 14:40:36.039  INFO 3920 --- [ntLoopGroup-3-8] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 05 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 51
+2025-10-24 14:40:36.040  WARN 3920 --- [ntLoopGroup-3-8] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA751, 接收=0x51A7, 数据=68 22 05 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 51
+2025-10-24 14:40:36.040  WARN 3920 --- [ntLoopGroup-3-8] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:65061
+2025-10-24 14:40:46.148  INFO 3920 --- [ntLoopGroup-3-8] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 06 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 26 A7
+2025-10-24 14:40:46.148  INFO 3920 --- [ntLoopGroup-3-8] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:65061: FrameType=0x01, Sequence=6
+2025-10-24 14:40:46.148  INFO 3920 --- [ntLoopGroup-3-8] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:40:46.149  INFO 3920 --- [ntLoopGroup-3-8] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:40:56.262  INFO 3920 --- [ntLoopGroup-3-8] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 07 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 CB A6
+2025-10-24 14:40:56.263  INFO 3920 --- [ntLoopGroup-3-8] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:65061: FrameType=0x01, Sequence=7
+2025-10-24 14:40:56.263  INFO 3920 --- [ntLoopGroup-3-8] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:40:56.263  INFO 3920 --- [ntLoopGroup-3-8] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:41:06.381  INFO 3920 --- [ntLoopGroup-3-8] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 08 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A5 20
+2025-10-24 14:41:06.382  WARN 3920 --- [ntLoopGroup-3-8] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA520, 接收=0x20A5, 数据=68 22 08 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A5 20
+2025-10-24 14:41:06.382  WARN 3920 --- [ntLoopGroup-3-8] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:65061
+2025-10-24 14:41:15.487  INFO 3920 --- [ntLoopGroup-3-8] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 09 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A4 CD
+2025-10-24 14:41:15.495  WARN 3920 --- [ntLoopGroup-3-8] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA4CD, 接收=0xCDA4, 数据=68 22 09 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A4 CD
+2025-10-24 14:41:15.495  WARN 3920 --- [ntLoopGroup-3-8] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:65061
+2025-10-24 14:41:25.605  INFO 3920 --- [ntLoopGroup-3-8] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 0A 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 BA A4
+2025-10-24 14:41:25.606  INFO 3920 --- [ntLoopGroup-3-8] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:65061: FrameType=0x01, Sequence=10
+2025-10-24 14:41:25.606  INFO 3920 --- [ntLoopGroup-3-8] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:41:25.606  INFO 3920 --- [ntLoopGroup-3-8] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:41:35.722  INFO 3920 --- [ntLoopGroup-3-8] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 0B 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 57 A5
+2025-10-24 14:41:35.722  INFO 3920 --- [ntLoopGroup-3-8] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:65061: FrameType=0x01, Sequence=11
+2025-10-24 14:41:35.722  INFO 3920 --- [ntLoopGroup-3-8] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:41:35.722  INFO 3920 --- [ntLoopGroup-3-8] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:41:47.799  INFO 3920 --- [ntLoopGroup-3-9] com.anbei.pile.handler.MasterHandler  : 新连接建立: /127.0.0.1:65188
+2025-10-24 14:41:48.922  INFO 3920 --- [ntLoopGroup-3-9] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 00 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 C8
+2025-10-24 14:41:48.923  WARN 3920 --- [ntLoopGroup-3-9] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA7C8, 接收=0xC8A7, 数据=68 22 00 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 C8
+2025-10-24 14:41:48.923  WARN 3920 --- [ntLoopGroup-3-9] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:65188
+2025-10-24 14:41:50.811  INFO 3920 --- [ntLoopGroup-3-8] com.anbei.pile.handler.MasterHandler  : 连接断开: /127.0.0.1:65061
+2025-10-24 14:41:58.995  INFO 3920 --- [ntLoopGroup-3-9] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 01 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A6 25
+2025-10-24 14:41:58.996  WARN 3920 --- [ntLoopGroup-3-9] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA625, 接收=0x25A6, 数据=68 22 01 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A6 25
+2025-10-24 14:41:58.996  WARN 3920 --- [ntLoopGroup-3-9] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:65188
+2025-10-24 14:42:09.119  INFO 3920 --- [ntLoopGroup-3-9] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 02 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 52 A6
+2025-10-24 14:42:09.119  INFO 3920 --- [ntLoopGroup-3-9] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:65188: FrameType=0x01, Sequence=2
+2025-10-24 14:42:09.119  INFO 3920 --- [ntLoopGroup-3-9] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:42:09.119  INFO 3920 --- [ntLoopGroup-3-9] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:42:19.237  INFO 3920 --- [ntLoopGroup-3-9] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 03 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 BF A7
+2025-10-24 14:42:19.237  INFO 3920 --- [ntLoopGroup-3-9] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:65188: FrameType=0x01, Sequence=3
+2025-10-24 14:42:19.237  INFO 3920 --- [ntLoopGroup-3-9] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:42:19.238  INFO 3920 --- [ntLoopGroup-3-9] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:42:29.358  INFO 3920 --- [ntLoopGroup-3-9] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 04 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A6 BC
+2025-10-24 14:42:29.358  WARN 3920 --- [ntLoopGroup-3-9] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA6BC, 接收=0xBCA6, 数据=68 22 04 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A6 BC
+2025-10-24 14:42:29.358  WARN 3920 --- [ntLoopGroup-3-9] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:65188
+2025-10-24 14:42:38.457  INFO 3920 --- [ntLoopGroup-3-9] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 05 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 51
+2025-10-24 14:42:38.457  WARN 3920 --- [ntLoopGroup-3-9] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA751, 接收=0x51A7, 数据=68 22 05 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 51
+2025-10-24 14:42:38.458  WARN 3920 --- [ntLoopGroup-3-9] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:65188
+2025-10-24 14:42:48.569  INFO 3920 --- [ntLoopGroup-3-9] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 06 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 26 A7
+2025-10-24 14:42:48.569  INFO 3920 --- [ntLoopGroup-3-9] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:65188: FrameType=0x01, Sequence=6
+2025-10-24 14:42:48.569  INFO 3920 --- [ntLoopGroup-3-9] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:42:48.570  INFO 3920 --- [ntLoopGroup-3-9] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:42:58.698  INFO 3920 --- [ntLoopGroup-3-9] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 07 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 CB A6
+2025-10-24 14:42:58.698  INFO 3920 --- [ntLoopGroup-3-9] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:65188: FrameType=0x01, Sequence=7
+2025-10-24 14:42:58.698  INFO 3920 --- [ntLoopGroup-3-9] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:42:58.698  INFO 3920 --- [ntLoopGroup-3-9] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:43:08.824  INFO 3920 --- [ntLoopGroup-3-9] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 08 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A5 20
+2025-10-24 14:43:08.825  WARN 3920 --- [ntLoopGroup-3-9] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA520, 接收=0x20A5, 数据=68 22 08 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A5 20
+2025-10-24 14:43:08.825  WARN 3920 --- [ntLoopGroup-3-9] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:65188
+2025-10-24 14:43:18.931  INFO 3920 --- [ntLoopGroup-3-9] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 09 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A4 CD
+2025-10-24 14:43:18.932  WARN 3920 --- [ntLoopGroup-3-9] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA4CD, 接收=0xCDA4, 数据=68 22 09 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A4 CD
+2025-10-24 14:43:18.932  WARN 3920 --- [ntLoopGroup-3-9] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:65188
+2025-10-24 14:43:29.052  INFO 3920 --- [ntLoopGroup-3-9] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 0A 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 BA A4
+2025-10-24 14:43:29.052  INFO 3920 --- [ntLoopGroup-3-9] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:65188: FrameType=0x01, Sequence=10
+2025-10-24 14:43:29.053  INFO 3920 --- [ntLoopGroup-3-9] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:43:29.053  INFO 3920 --- [ntLoopGroup-3-9] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:43:39.159  INFO 3920 --- [ntLoopGroup-3-9] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 0B 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 57 A5
+2025-10-24 14:43:39.159  INFO 3920 --- [ntLoopGroup-3-9] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:65188: FrameType=0x01, Sequence=11
+2025-10-24 14:43:39.159  INFO 3920 --- [ntLoopGroup-3-9] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:43:39.159  INFO 3920 --- [ntLoopGroup-3-9] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:43:51.225  INFO 3920 --- [tLoopGroup-3-10] com.anbei.pile.handler.MasterHandler  : 新连接建立: /127.0.0.1:65249
+2025-10-24 14:43:52.361  INFO 3920 --- [tLoopGroup-3-10] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 00 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 C8
+2025-10-24 14:43:52.361  WARN 3920 --- [tLoopGroup-3-10] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA7C8, 接收=0xC8A7, 数据=68 22 00 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 C8
+2025-10-24 14:43:52.362  WARN 3920 --- [tLoopGroup-3-10] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:65249
+2025-10-24 14:43:54.201  INFO 3920 --- [ntLoopGroup-3-9] com.anbei.pile.handler.MasterHandler  : 连接断开: /127.0.0.1:65188
+2025-10-24 14:44:01.431  INFO 3920 --- [tLoopGroup-3-10] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 01 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A6 25
+2025-10-24 14:44:01.431  WARN 3920 --- [tLoopGroup-3-10] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA625, 接收=0x25A6, 数据=68 22 01 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A6 25
+2025-10-24 14:44:01.431  WARN 3920 --- [tLoopGroup-3-10] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:65249
+2025-10-24 14:44:11.553  INFO 3920 --- [tLoopGroup-3-10] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 02 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 52 A6
+2025-10-24 14:44:11.553  INFO 3920 --- [tLoopGroup-3-10] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:65249: FrameType=0x01, Sequence=2
+2025-10-24 14:44:11.553  INFO 3920 --- [tLoopGroup-3-10] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:44:11.553  INFO 3920 --- [tLoopGroup-3-10] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:44:21.678  INFO 3920 --- [tLoopGroup-3-10] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 03 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 BF A7
+2025-10-24 14:44:21.678  INFO 3920 --- [tLoopGroup-3-10] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:65249: FrameType=0x01, Sequence=3
+2025-10-24 14:44:21.678  INFO 3920 --- [tLoopGroup-3-10] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:44:21.678  INFO 3920 --- [tLoopGroup-3-10] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:44:31.794  INFO 3920 --- [tLoopGroup-3-10] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 04 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A6 BC
+2025-10-24 14:44:31.794  WARN 3920 --- [tLoopGroup-3-10] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA6BC, 接收=0xBCA6, 数据=68 22 04 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A6 BC
+2025-10-24 14:44:31.794  WARN 3920 --- [tLoopGroup-3-10] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:65249
+2025-10-24 14:44:41.909  INFO 3920 --- [tLoopGroup-3-10] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 05 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 51
+2025-10-24 14:44:41.909  WARN 3920 --- [tLoopGroup-3-10] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA751, 接收=0x51A7, 数据=68 22 05 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 51
+2025-10-24 14:44:41.909  WARN 3920 --- [tLoopGroup-3-10] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:65249
+2025-10-24 14:45:09.173  INFO 3920 --- [tLoopGroup-3-11] com.anbei.pile.handler.MasterHandler  : 新连接建立: /127.0.0.1:65287
+2025-10-24 14:45:11.345  INFO 3920 --- [tLoopGroup-3-11] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 00 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 C8
+2025-10-24 14:45:11.345  WARN 3920 --- [tLoopGroup-3-11] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA7C8, 接收=0xC8A7, 数据=68 22 00 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 C8
+2025-10-24 14:45:11.345  WARN 3920 --- [tLoopGroup-3-11] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:65287
+2025-10-24 14:45:11.990  INFO 3920 --- [tLoopGroup-3-10] com.anbei.pile.handler.MasterHandler  : 连接断开: /127.0.0.1:65249
+2025-10-24 14:45:20.358  INFO 3920 --- [tLoopGroup-3-11] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 01 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A6 25
+2025-10-24 14:45:20.359  WARN 3920 --- [tLoopGroup-3-11] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA625, 接收=0x25A6, 数据=68 22 01 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A6 25
+2025-10-24 14:45:20.359  WARN 3920 --- [tLoopGroup-3-11] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:65287
+2025-10-24 14:45:30.358  INFO 3920 --- [tLoopGroup-3-11] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 02 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 52 A6
+2025-10-24 14:45:30.358  INFO 3920 --- [tLoopGroup-3-11] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:65287: FrameType=0x01, Sequence=2
+2025-10-24 14:45:30.358  INFO 3920 --- [tLoopGroup-3-11] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:45:30.360  INFO 3920 --- [tLoopGroup-3-11] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:45:39.458  INFO 3920 --- [tLoopGroup-3-11] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 03 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 BF A7
+2025-10-24 14:45:39.458  INFO 3920 --- [tLoopGroup-3-11] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:65287: FrameType=0x01, Sequence=3
+2025-10-24 14:45:39.458  INFO 3920 --- [tLoopGroup-3-11] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:45:39.458  INFO 3920 --- [tLoopGroup-3-11] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:45:49.578  INFO 3920 --- [tLoopGroup-3-11] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 04 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A6 BC
+2025-10-24 14:45:49.578  WARN 3920 --- [tLoopGroup-3-11] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA6BC, 接收=0xBCA6, 数据=68 22 04 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A6 BC
+2025-10-24 14:45:49.578  WARN 3920 --- [tLoopGroup-3-11] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:65287
+2025-10-24 14:45:59.691  INFO 3920 --- [tLoopGroup-3-11] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 05 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 51
+2025-10-24 14:45:59.692  WARN 3920 --- [tLoopGroup-3-11] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA751, 接收=0x51A7, 数据=68 22 05 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 51
+2025-10-24 14:45:59.692  WARN 3920 --- [tLoopGroup-3-11] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:65287
+2025-10-24 14:46:09.812  INFO 3920 --- [tLoopGroup-3-11] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 06 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 26 A7
+2025-10-24 14:46:09.813  INFO 3920 --- [tLoopGroup-3-11] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:65287: FrameType=0x01, Sequence=6
+2025-10-24 14:46:09.813  INFO 3920 --- [tLoopGroup-3-11] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:46:09.813  INFO 3920 --- [tLoopGroup-3-11] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:46:19.931  INFO 3920 --- [tLoopGroup-3-11] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 07 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 CB A6
+2025-10-24 14:46:19.931  INFO 3920 --- [tLoopGroup-3-11] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:65287: FrameType=0x01, Sequence=7
+2025-10-24 14:46:19.932  INFO 3920 --- [tLoopGroup-3-11] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:46:19.932  INFO 3920 --- [tLoopGroup-3-11] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:46:30.053  INFO 3920 --- [tLoopGroup-3-11] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 08 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A5 20
+2025-10-24 14:46:30.054  WARN 3920 --- [tLoopGroup-3-11] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA520, 接收=0x20A5, 数据=68 22 08 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A5 20
+2025-10-24 14:46:30.054  WARN 3920 --- [tLoopGroup-3-11] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:65287
+2025-10-24 14:46:40.174  INFO 3920 --- [tLoopGroup-3-11] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 09 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A4 CD
+2025-10-24 14:46:40.174  WARN 3920 --- [tLoopGroup-3-11] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA4CD, 接收=0xCDA4, 数据=68 22 09 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A4 CD
+2025-10-24 14:46:40.174  WARN 3920 --- [tLoopGroup-3-11] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:65287
+2025-10-24 14:46:50.288  INFO 3920 --- [tLoopGroup-3-11] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 0A 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 BA A4
+2025-10-24 14:46:50.288  INFO 3920 --- [tLoopGroup-3-11] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:65287: FrameType=0x01, Sequence=10
+2025-10-24 14:46:50.289  INFO 3920 --- [tLoopGroup-3-11] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:46:50.289  INFO 3920 --- [tLoopGroup-3-11] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:46:59.395  INFO 3920 --- [tLoopGroup-3-11] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 0B 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 57 A5
+2025-10-24 14:46:59.395  INFO 3920 --- [tLoopGroup-3-11] com.anbei.pile.handler.MasterHandler  : Received frame from /127.0.0.1:65287: FrameType=0x01, Sequence=11
+2025-10-24 14:46:59.395  INFO 3920 --- [tLoopGroup-3-11] com.anbei.pile.service.PileService       : 充电桩注册成功: pileId=55031412782305, type=0, gunCount=2
+2025-10-24 14:46:59.395  INFO 3920 --- [tLoopGroup-3-11] c.anbei.pile.handler.LoginFrameHandler   : 充电桩登录成功: pileId=55031412782305
+2025-10-24 14:47:11.459  INFO 3920 --- [tLoopGroup-3-12] com.anbei.pile.handler.MasterHandler  : 新连接建立: /127.0.0.1:65335
+2025-10-24 14:47:12.586  INFO 3920 --- [tLoopGroup-3-12] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 00 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 C8
+2025-10-24 14:47:12.586  WARN 3920 --- [tLoopGroup-3-12] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA7C8, 接收=0xC8A7, 数据=68 22 00 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 C8
+2025-10-24 14:47:12.586  WARN 3920 --- [tLoopGroup-3-12] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:65335
+2025-10-24 14:47:14.436  INFO 3920 --- [tLoopGroup-3-11] com.anbei.pile.handler.MasterHandler  : 连接断开: /127.0.0.1:65287
+2025-10-24 14:47:22.673  INFO 3920 --- [tLoopGroup-3-12] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 01 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A6 25
+2025-10-24 14:47:22.673  WARN 3920 --- [tLoopGroup-3-12] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA625, 接收=0x25A6, 数据=68 22 01 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A6 25
+2025-10-24 14:47:22.673  WARN 3920 --- [tLoopGroup-3-12] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:65335
+2025-10-24 14:49:53.051  INFO 3920 --- [tLoopGroup-3-12] com.anbei.pile.handler.MasterHandler  : 连接断开: /127.0.0.1:65335
+2025-10-24 15:06:52.960  INFO 3920 --- [ntLoopGroup-3-5] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 05 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 51
+2025-10-24 15:06:52.960  WARN 3920 --- [ntLoopGroup-3-5] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA751, 接收=0x51A7, 数据=68 22 05 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 51
+2025-10-24 15:06:52.961  WARN 3920 --- [ntLoopGroup-3-5] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:64274
+
+
+2025-10-24 15:06:58.740  INFO 3920 --- [ntLoopGroup-3-5] com.anbei.pile.codec.FrameCodec          : 原始数据: 68 22 05 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 51
+2025-10-24 15:06:58.740  WARN 3920 --- [ntLoopGroup-3-5] com.anbei.pile.codec.FrameCodec          : CRC校验失败: 计算=0xA751, 接收=0x51A7, 数据=68 22 05 00 00 01 55 03 14 12 78 23 05 00 02 0F 44 32 30 76 34 2E 34 34 01 00 00 00 00 00 00 00 00 00 00 04 A7 51
+2025-10-24 15:06:58.740  WARN 3920 --- [ntLoopGroup-3-5] com.anbei.pile.handler.MasterHandler  : 收到非法帧,/127.0.0.1:64274
